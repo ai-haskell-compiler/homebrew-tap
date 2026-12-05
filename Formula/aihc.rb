@@ -7,20 +7,24 @@ class Aihc < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/ai-haskell-compiler/aihc/releases/download/v0.3.3/aihc-0.3.3-apple-arm64.tar.gz"
-      sha256 "e36bb0c098010c136a874eed57798e38a2c97e13862cd88e821b7362b8e028dc"
+      url "https://github.com/ai-haskell-compiler/aihc/releases/download/v0.3.4/aihc-0.3.4-apple-arm64.gz"
+      sha256 "5077fe87f242fc6ac4b0cf9efb8f08fd78db3690b03aeea6796de44624700caa"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/ai-haskell-compiler/aihc/releases/download/v0.3.3/aihc-0.3.3-linux-amd64.tar.gz"
-      sha256 "85cf3ffbf614427f9af6be1018ed4f65599917ac9bdf460b9287623ae1d90fbc"
+      url "https://github.com/ai-haskell-compiler/aihc/releases/download/v0.3.4/aihc-0.3.4-linux-amd64.gz"
+      sha256 "969ad964af6b9b4dd749d12440e5036d1b1b37de89cc40632b0d775879ad906f"
     end
   end
 
+  # Homebrew uncompresses the .gz file to a file with the same name
+  # without .gz. gzip does not keep the mode of the executable.
   def install
-    bin.install "aihc"
+    target = OS.mac? ? "apple-arm64" : "linux-amd64"
+    bin.install "aihc-#{version}-#{target}" => "aihc"
+    chmod 0755, bin/"aihc"
   end
 
   def caveats
