@@ -7,15 +7,15 @@ class Aihc < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/ai-haskell-compiler/aihc/releases/download/v1.0.2/aihc-1.0.2-apple-arm64.gz"
-      sha256 "510e276b267dd007dac615e4fcb7c8144fd562c268ce73c0a408dbae605967f3"
+      url "https://github.com/ai-haskell-compiler/aihc/releases/download/v1.1.0/aihc-1.1.0-apple-arm64.gz"
+      sha256 "e58277c22a9635ab5b96d83a6fbfebd081fa040d7111d37407197e09384cff77"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/ai-haskell-compiler/aihc/releases/download/v1.0.2/aihc-1.0.2-linux-amd64.gz"
-      sha256 "1da5f04a98d4183ee9c6cc1dbd7f08cbb250b567d6e2b3920903b4ecc37b8d81"
+      url "https://github.com/ai-haskell-compiler/aihc/releases/download/v1.1.0/aihc-1.1.0-linux-amd64.gz"
+      sha256 "7bacf649e64ccc26c6a956d73e8206b03bb696c73a4e7710a38410e5798d4cb6"
     end
   end
 
